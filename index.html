@@ -87,6 +87,36 @@
   .rating .num{font-size:1.5rem;font-weight:700;color:var(--cream);}
   .rating .cnt{color:var(--muted);font-size:.85rem;}
 
+  /* ギャラリー */
+  .gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .gallery-head .img-note{color:var(--muted);font-size:.72rem;white-space:nowrap;}
+  .gallery-viewport{
+    overflow:hidden;margin:0 -18px;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);
+            mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);
+  }
+  .gallery-track{
+    display:flex;width:max-content;
+    animation:gscroll 38s linear infinite;
+  }
+  .gallery-viewport:hover .gallery-track,
+  .gallery-viewport:active .gallery-track{animation-play-state:paused;}
+  .gallery-track figure{
+    flex:none;width:250px;margin-right:12px;position:relative;
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);
+  }
+  .gallery-track img{width:100%;height:188px;object-fit:cover;}
+  .gallery-track figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(to top,rgba(15,9,3,.85),transparent);
+    color:var(--cream);font-size:.78rem;padding:16px 10px 6px;
+  }
+  @keyframes gscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){
+    .gallery-track{animation:none;}
+    .gallery-viewport{overflow-x:auto;}
+  }
+
   /* 店舗情報 */
   table.info{width:100%;border-collapse:collapse;font-size:.95rem;}
   table.info th,table.info td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
@@ -129,6 +159,29 @@
 </header>
 
 <div class="wrap">
+
+  <section>
+    <div class="gallery-head">
+      <h2>ギャラリー</h2>
+      <span class="img-note">写真はイメージです</span>
+    </div>
+    <div class="gallery-viewport">
+      <div class="gallery-track">
+        <figure><img src="gallery-1.webp" alt="シュガーバタークレープ"><figcaption>シュガーバター</figcaption></figure>
+        <figure><img src="gallery-2.webp" alt="チョコバナナクレープ"><figcaption>チョコバナナ</figcaption></figure>
+        <figure><img src="gallery-3.webp" alt="イチゴのミルフィーユクレープ"><figcaption>イチゴのミルフィーユ</figcaption></figure>
+        <figure><img src="gallery-4.webp" alt="ガレット（チーズとハチミツ）"><figcaption>ガレット</figcaption></figure>
+        <figure><img src="gallery-5.webp" alt="パスタと前菜"><figcaption>パスタ・前菜</figcaption></figure>
+        <figure><img src="gallery-6.webp" alt="店内カウンター"><figcaption>店内カウンター</figcaption></figure>
+        <figure><img src="gallery-1.webp" alt="シュガーバタークレープ"><figcaption>シュガーバター</figcaption></figure>
+        <figure><img src="gallery-2.webp" alt="チョコバナナクレープ"><figcaption>チョコバナナ</figcaption></figure>
+        <figure><img src="gallery-3.webp" alt="イチゴのミルフィーユクレープ"><figcaption>イチゴのミルフィーユ</figcaption></figure>
+        <figure><img src="gallery-4.webp" alt="ガレット（チーズとハチミツ）"><figcaption>ガレット</figcaption></figure>
+        <figure><img src="gallery-5.webp" alt="パスタと前菜"><figcaption>パスタ・前菜</figcaption></figure>
+        <figure><img src="gallery-6.webp" alt="店内カウンター"><figcaption>店内カウンター</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
   <section>
     <h2>おすすめメニュー</h2>
